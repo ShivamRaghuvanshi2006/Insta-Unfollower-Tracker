@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insta Unfollower Tracker - Local Export Compare</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <p class="eyebrow">Local-only tool</p>
+      <h1>Who doesn't follow you back?</h1>
+      <p class="lede">Compare your own official Instagram data export. Everything runs in this browser tab; no login, cookies, scraping, or uploads.</p>
+    </header>
+
+    <section class="privacy" aria-label="Privacy details">
+      <strong>Private by design.</strong> Your files are read with the browser's File API and never leave this page. There is no network request in this app. Close the tab to clear everything.
+    </section>
+
+    <section class="card">
+      <h2>1. Choose your export files</h2>
+      <p class="help">In Instagram: <em>Accounts Center → Your information and permissions → Download your information</em>. Choose <strong>Followers and following</strong> in JSON format. Unzip the download, then select:</p>
+      <div class="file-grid">
+        <label class="file-box">
+          <span class="file-title">Followers</span>
+          <span class="file-hint"><code>followers_1.json</code> (or <code>followers_*.json</code>)</span>
+          <input id="followers-file" type="file" accept=".json,application/json" multiple>
+        </label>
+        <label class="file-box">
+          <span class="file-title">Following</span>
+          <span class="file-hint"><code>following.json</code></span>
+          <input id="following-file" type="file" accept=".json,application/json">
+        </label>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Waiting for both files.</p>
+    </section>
+
+    <section id="results" class="hidden" aria-live="polite">
+      <div class="stats">
+        <div class="stat"><span>Followers</span><strong id="stat-followers">0</strong></div>
+        <div class="stat"><span>Following</span><strong id="stat-following">0</strong></div>
+        <div class="stat accent"><span>Don't follow you back</span><strong id="stat-not-back">0</strong></div>
+        <div class="stat"><span>You don't follow back</span><strong id="stat-not-followed">0</strong></div>
+      </div>
+
+      <div class="card">
+        <div class="tabs" role="tablist" aria-label="Result categories">
+          <button class="tab active" role="tab" aria-selected="true" data-view="notFollowingBack">Don't follow you back</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="notFollowedByYou">You don't follow back</button>
+          <button class="tab" role="tab" aria-selected="false" data-view="mutual">Mutual</button>
+        </div>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="Filter usernames..." aria-label="Filter usernames">
+          <button id="copy-list" class="btn">Copy list</button>
+          <button id="download-csv" class="btn primary">Download CSV</button>
+        </div>
+        <p id="list-summary" class="help"></p>
+        <ul id="user-list" class="user-list"></ul>
+        <p id="empty-list" class="empty hidden">No usernames in this category.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>Not affiliated with Instagram or Meta. Only use exports from your own account.</p>
+    </footer>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

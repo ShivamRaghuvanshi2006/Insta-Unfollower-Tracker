@@ -1,0 +1,10 @@
+{
+  "name": "insta-unfollower-tracker",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local-only comparison of Instagram followers and following from an official data export.",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "license": "MIT"
+}
